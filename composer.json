@@ -1,0 +1,9 @@
+{
+    "name": "ahmad-ihsan/pbo-pertemuan-12",
+    "description": "Aplikasi CRUD Siswa dengan pola MVC berbasis OOP",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
