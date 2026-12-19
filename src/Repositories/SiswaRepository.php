@@ -5,7 +5,7 @@ namespace App\Repositories;
 use App\Models\Siswa;
 use PDO;
 
-class SiswaRepository
+class SiswaRepository implements SiswaRepositoryInterface
 {
     public function __construct(private PDO $pdo)
     {

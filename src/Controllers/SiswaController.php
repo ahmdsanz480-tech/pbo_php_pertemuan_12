@@ -3,16 +3,16 @@
 namespace App\Controllers;
 
 use App\Core\Database;
-use App\Repositories\SiswaRepository;
+use App\Repositories\SiswaRepositoryInterface;
 
 class SiswaController
 {
-    private SiswaRepository $repository;
+    private SiswaRepositoryInterface $repository;
 
-    public function __construct()
-    {
-        $this->repository = new SiswaRepository(Database::connect());
-    }
+public function __construct(SiswaRepositoryInterface $repository)
+{
+    $this->repository = $repository;
+}
 
     private function render(string $view, array $data = []): void
     {

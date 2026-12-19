@@ -3,33 +3,26 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Core\Router;
+use App\Core\Database;
 use App\Controllers\HomeController;
 use App\Controllers\SiswaController;
+use App\Repositories\SiswaRepository;
 
 $router = new Router();
 
-// Halaman utama
-$router->get('/', [HomeController::class, 'index']);
+// Membuat repository dan memberikan dependensi ke controller
+$siswaRepository = new SiswaRepository(Database::connect());
+$siswaController = new SiswaController($siswaRepository);
+$homeController = new HomeController();
 
-// Menampilkan data siswa
-$router->get('/siswa', [SiswaController::class, 'index']);
+$router->get('/', [$homeController, 'index']);
+$router->get('/siswa', [$siswaController, 'index']);
+$router->get('/siswa/create', [$siswaController, 'create']);
+$router->post('/siswa/store', [$siswaController, 'store']);
+$router->get('/siswa/edit', [$siswaController, 'edit']);
+$router->post('/siswa/update', [$siswaController, 'update']);
+$router->post('/siswa/delete', [$siswaController, 'delete']);
 
-// Menampilkan form tambah siswa
-$router->get('/siswa/create', [SiswaController::class, 'create']);
-
-// Menyimpan data siswa
-$router->post('/siswa/store', [SiswaController::class, 'store']);
-
-// Menampilkan form edit siswa
-$router->get('/siswa/edit', [SiswaController::class, 'edit']);
-
-// Memperbarui data siswa
-$router->post('/siswa/update', [SiswaController::class, 'update']);
-
-// Menghapus data siswa
-$router->post('/siswa/delete', [SiswaController::class, 'delete']);
-
-// Menjalankan router
 $router->dispatch(
     $_SERVER['REQUEST_METHOD'],
     $_SERVER['REQUEST_URI']

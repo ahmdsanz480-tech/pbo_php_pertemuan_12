@@ -27,8 +27,8 @@ class Router
             exit('Halaman tidak ditemukan');
         }
 
-        [$class, $fn] = $action;
+        [$controller, $fn] = $action;
 
-        (new $class())->$fn();
+        $controller->$fn();
     }
 }
